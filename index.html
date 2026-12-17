@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Little Dog Salon — Mobile Dog Grooming, Longview WA</title>
+<meta name="description" content="The Little Dog Salon — mobile dog grooming right at your door across Kelso, Longview, Kalama &amp; Wahkiakum County. See our transparent grooming menu and book your pup's spa day." />
+<meta name="theme-color" content="#2b3a52" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --peri:#6b86b8; --peri-d:#43588a; --navy:#2b3a52; --navy2:#34455f;
+    --cream:#f6f2ea; --cream2:#ece4d6; --paper:#ffffff; --ink:#2b3a52; --ink2:#4c5a70;
+    --peach:#e8a07a; --peach-d:#a85526; --peach-tx:#9a4a1e; --sun:#f2c14e; --muted-c:#59657a; --line:#e0dccf; --line2:#eee8db;
+    --rad:16px; --rad-lg:26px; --max:1150px; --shadow:0 24px 50px -26px rgba(43,58,82,.34);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{background:var(--cream);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.65;font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:"Quicksand",system-ui,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+  .kicker{font-family:"Quicksand";font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--peri-d)}
+
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-family:"Quicksand";font-weight:700;font-size:1rem;padding:.8em 1.7em;border-radius:999px;cursor:pointer;border:2px solid transparent;transition:transform .25s cubic-bezier(.3,1.3,.5,1),box-shadow .25s,background .25s}
+  .btn-peach{background:var(--peach-d);color:#fff;box-shadow:0 12px 24px -12px rgba(207,127,84,.5)}
+  .btn-peach:hover{transform:translateY(-3px) scale(1.02);background:#bb6e45}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{transform:translateY(-3px) scale(1.02);background:var(--navy2)}
+  .btn-cream{background:#fff;color:var(--peri-d);border-color:var(--line)}
+  .btn-cream:hover{transform:translateY(-3px) scale(1.02);background:var(--cream)}
+
+  .brand{display:flex;align-items:center;gap:.55rem}
+  .brand .m{width:44px;height:44px;flex:none}
+  .brand b{font-family:"Quicksand";font-weight:700;font-size:1.12rem;line-height:1}
+  .brand b small{display:block;font-family:"Nunito";font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-c);margin-top:2px}
+
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(246,242,234,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  header.nav.scrolled{border-color:var(--line);background:rgba(255,255,255,.96)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+  nav.links{display:flex;gap:2rem;align-items:center}
+  nav.links a{font-family:"Nunito";font-weight:700;font-size:.95rem;color:var(--ink2);transition:color .2s}
+  nav.links a:hover{color:var(--peri-d)}
+  .burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;width:46px;height:46px;cursor:pointer;color:var(--ink);align-items:center;justify-content:center}
+  @media(max-width:940px){nav.links{display:none}.nav .btn{display:none}.burger{display:flex}}
+
+  .hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,66px) 0 clamp(50px,7vw,80px)}
+  .hero::before{content:"";position:absolute;top:-25%;right:-8%;width:48vw;max-width:540px;height:48vw;max-height:540px;background:radial-gradient(circle,rgba(107,134,184,.18),transparent 64%);z-index:0}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:2.5rem}}
+  .hero .pill{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4em 1em;font-family:"Quicksand";font-weight:700;font-size:.9rem;color:var(--peri-d);box-shadow:0 8px 20px -14px rgba(43,58,82,.3)}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:700;margin:1.1rem 0 1.1rem}
+  .hero h1 em{font-style:normal;color:var(--peach-tx)}
+  .hero p.lead{font-size:clamp(1.08rem,2vw,1.26rem);color:var(--ink2);max-width:44ch;margin-bottom:2rem;font-weight:600}
+  .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+  .hero-area{display:flex;align-items:center;gap:.5rem;margin-top:1.8rem;font-size:.9rem;color:var(--ink2);font-weight:700}
+  .hero-media{position:relative}
+  .hero-media .ph{border-radius:var(--rad-lg);overflow:hidden;aspect-ratio:1/1;box-shadow:var(--shadow);border:5px solid #fff}
+  .hero-media .ph img{width:100%;height:100%;object-fit:cover}
+  .hero-media .tag{position:absolute;bottom:-14px;left:-14px;background:var(--sun);color:#4a3600;font-family:"Quicksand";font-weight:700;padding:.6rem 1rem;border-radius:14px;font-size:.92rem;box-shadow:0 14px 28px -16px rgba(0,0,0,.4);transform:rotate(-4deg)}
+  @media(max-width:520px){.hero-media .tag{left:6px}}
+
+  section{padding:clamp(64px,8vw,110px) 0}
+  .sec-head{max-width:620px;margin:0 auto 3rem;text-align:center}
+  .sec-head h2{font-size:clamp(2.1rem,5vw,3.3rem);margin:.5rem 0 1rem;font-weight:700}
+  .sec-head p{color:var(--muted-c);font-size:1.08rem}
+
+  /* steps */
+  .how{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{text-align:center;padding:1rem}
+  .step .e{font-size:2.6rem;margin-bottom:.6rem}
+  .step h3{font-size:1.4rem;margin-bottom:.3rem}
+  .step p{color:var(--muted-c);font-size:.95rem}
+
+  /* menu / package selector */
+  .menu{background:var(--navy);color:var(--cream)}
+  .menu .sec-head h2{color:#fff}
+  .menu .sec-head p{color:rgba(246,242,234,.78)}
+  .menu .kicker{color:var(--sun)}
+  .size-pick{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2.4rem}
+  .size-btn{font-family:"Quicksand";font-weight:700;font-size:.92rem;padding:.7em 1.3em;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f6f2ea;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+  .size-btn small{font-weight:600;font-size:.68rem;opacity:.85}
+  .size-btn.on{background:var(--sun);color:#4a3600;border-color:var(--sun)}
+  .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;max-width:960px;margin:0 auto}
+  @media(max-width:820px){.pkg-grid{grid-template-columns:1fr}}
+  .pcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:var(--rad-lg);padding:2rem 1.7rem;position:relative;transition:transform .3s,border-color .3s}
+  .pcard:hover{transform:translateY(-6px);border-color:var(--sun)}
+  .pcard.pop{border-color:var(--sun);background:rgba(242,193,78,.08)}
+  .pcard .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--sun);color:#4a3600;font-family:"Quicksand";font-weight:700;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:.25em .9em;border-radius:999px}
+  .pcard h3{font-size:1.5rem;color:#fff;margin-bottom:.3rem}
+  .pcard .price{font-family:"Quicksand";font-weight:700;font-size:2.4rem;color:var(--sun);line-height:1;margin:.6rem 0 1.1rem}
+  .pcard ul{list-style:none;margin-bottom:1.4rem}
+  .pcard li{display:flex;gap:.6rem;align-items:flex-start;padding:.3rem 0;font-size:.92rem;color:rgba(246,242,234,.9)}
+  .pcard li svg{color:var(--sun);flex:none;margin-top:3px}
+  .pcard .btn{width:100%;justify-content:center;background:#fff;color:var(--navy)}
+  .pcard.pop .btn{background:var(--sun);color:#4a3600}
+  .menu-note{text-align:center;margin-top:1.8rem;color:rgba(246,242,234,.7);font-size:.9rem}
+
+  /* gallery */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  @media(max-width:720px){.gal{grid-template-columns:1fr 1fr}}
+  .gal figure{border-radius:var(--rad);overflow:hidden;aspect-ratio:1/1;border:3px solid #fff;box-shadow:var(--shadow)}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .gal figure:hover img{transform:scale(1.07)}
+
+  /* contact */
+  .contact{background:var(--cream2)}
+  .contact .wrap{max-width:680px}
+  .book-card{background:#fff;border:1px solid var(--line);border-radius:var(--rad-lg);padding:clamp(1.8rem,4vw,2.6rem);box-shadow:var(--shadow)}
+  .fld{margin-bottom:1.1rem}
+  .fld label{display:block;font-family:"Quicksand";font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-c);margin-bottom:.4rem;font-weight:700}
+  .fld input,.fld select,.fld textarea{width:100%;background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:.85rem 1rem;color:var(--ink);font-family:"Nunito";font-weight:700;font-size:1rem;transition:border-color .2s}
+  .fld input::placeholder,.fld textarea::placeholder{color:#8e96a3}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--peri)}
+  .fld select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2343588a' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+  .fld select option{color:#111;background:#fff}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:520px){.row2{grid-template-columns:1fr}}
+  .formnote{display:none;background:rgba(107,134,184,.14);border:1px solid var(--peri);border-radius:14px;padding:1rem;color:var(--peri-d);font-family:"Quicksand";font-weight:600;margin-bottom:1rem}
+  .formnote.on{display:block}
+  .book-card .btn{width:100%;justify-content:center}
+  .c-meta{display:flex;justify-content:center;gap:2.4rem;flex-wrap:wrap;margin-top:2rem;text-align:center}
+  .c-meta a,.c-meta span{font-family:"Nunito";font-weight:700;font-size:.95rem;color:var(--ink2)}
+  .c-meta b{display:block;font-family:"Quicksand";font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--peri-d);margin-bottom:.2rem}
+  .c-meta a:hover{color:var(--peri-d)}
+
+  footer{background:var(--navy);color:rgba(246,242,234,.62);padding:3rem 0 2rem;text-align:center}
+  footer .brand{justify-content:center;margin-bottom:1rem}
+  footer .brand b{color:#fff}
+  footer .fl{display:flex;justify-content:center;gap:1.8rem;margin:1.2rem 0;flex-wrap:wrap}
+  footer .fl a{font-family:"Nunito";font-weight:700;font-size:.9rem;color:rgba(246,242,234,.72)}
+  footer .fl a:hover{color:var(--sun)}
+  footer .fb{border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem;margin-top:1.4rem;font-size:.82rem}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .no-js .reveal{opacity:1;transform:none}
+
+  .msheet{position:fixed;inset:0;z-index:70;background:var(--cream);display:none;flex-direction:column;padding:2rem clamp(20px,6vw,40px)}
+  .msheet.on{display:flex}
+  .msheet .mtop{display:flex;justify-content:space-between;align-items:center;height:60px}
+  .msheet nav{display:flex;flex-direction:column;gap:.2rem;margin-top:2rem}
+  .msheet nav a{font-family:"Quicksand";font-weight:700;font-size:1.7rem;padding:.6rem 0;border-bottom:1px solid var(--line2)}
+  .mclose{background:#fff;border:1px solid var(--line);border-radius:12px;width:46px;height:46px;color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.remove('no-js');</script>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="The Little Dog Salon — home">
+      <svg class="m" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="13" fill="#43588a"/><path d="M15 17c-1.5 0-2.6-1.3-2.6-2.9s1.1-2.9 2.6-2.9 2.3 1.3 2.3 2.9S16.4 17 15 17zm14 0c-1.4 0-2.3-1.3-2.3-2.9s.9-2.9 2.3-2.9 2.6 1.3 2.6 2.9S30.5 17 29 17zM22 33c-4 0-7.3-2.6-7.3-5.7 0-2.4 2.1-3.6 3.6-5C19.5 21 20.6 19.2 22 19.2s2.5 1.8 3.7 3.1c1.5 1.4 3.6 2.6 3.6 5C29.3 30.4 26 33 22 33z" fill="#f6f2ea"/><circle cx="10" cy="22" r="2.3" fill="#f2c14e"/><circle cx="34" cy="22" r="2.3" fill="#f2c14e"/></svg>
+      <b>The Little Dog Salon<small>Mobile Dog Grooming</small></b>
+    </a>
+    <nav class="links">
+      <a href="#how">How It Works</a>
+      <a href="#menu">Grooming Menu</a>
+      <a href="#gallery">Happy Pups</a>
+      <a href="#book">Book</a>
+    </nav>
+    <a href="#book" class="btn btn-peach">Book now</a>
+    <button class="burger" id="burger" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<div class="msheet" id="msheet">
+  <div class="mtop"><span class="brand"><b>The Little Dog Salon</b></span><button class="mclose" id="mclose" aria-label="Close">✕</button></div>
+  <nav>
+    <a href="#how" class="mlink">How It Works</a>
+    <a href="#menu" class="mlink">Grooming Menu</a>
+    <a href="#gallery" class="mlink">Happy Pups</a>
+    <a href="#book" class="mlink">Book</a>
+    <a href="tel:+13607492659" class="mlink" style="color:var(--peri-d)">(360) 749-2659</a>
+  </nav>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill reveal">🐾 Mobile grooming · We come to you</span>
+        <h1 class="reveal">A spa day, right at <em>your door</em>.</h1>
+        <p class="lead reveal">Gentle, stress-free mobile dog grooming for the Longview area — one-on-one care in our cozy mobile salon, with clear, honest pricing.</p>
+        <div class="hero-cta reveal">
+          <a href="#menu" class="btn btn-peach">See the menu →</a>
+          <a href="#book" class="btn btn-cream">Book a spa day</a>
+        </div>
+        <div class="hero-area reveal">📍 Kelso · Longview · Kalama · Wahkiakum County</div>
+      </div>
+      <div class="hero-media reveal">
+        <div class="ph"><img src="assets/hero.jpg" alt="A happy, freshly groomed dog at The Little Dog Salon"></div>
+        <span class="tag">Fresh &amp; fabulous! ✨</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">So easy</span>
+        <h2>Grooming without the stress.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="e">📅</div><h3>Book a slot</h3><p>Tell us about your pup and pick a day that works for you.</p></div>
+        <div class="step reveal"><div class="e">🚐</div><h3>We come to you</h3><p>Our mobile salon pulls up right outside your home.</p></div>
+        <div class="step reveal"><div class="e">🐶</div><h3>One happy pup</h3><p>Pampered one-on-one and handed back fresh &amp; fabulous.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU / PACKAGE SELECTOR -->
+  <section id="menu" class="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Transparent pricing</span>
+        <h2>The grooming menu.</h2>
+        <p>Pick your dog's size to see clear, honest prices — no surprises at the door.</p>
+      </div>
+      <div class="size-pick reveal" id="sizePick">
+        <button class="size-btn on" data-k="s">Small<small>up to 15 lb</small></button>
+        <button class="size-btn" data-k="m">Medium<small>15–40 lb</small></button>
+        <button class="size-btn" data-k="l">Large<small>40–70 lb</small></button>
+        <button class="size-btn" data-k="xl">X-Large<small>70 lb +</small></button>
+      </div>
+      <div class="pkg-grid reveal" id="pkgGrid"></div>
+      <p class="menu-note">Prices are a guide and may vary with coat condition &amp; behavior — we'll always confirm before we start. Add-ons available: teeth brushing, de-shed, de-matting &amp; more.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Happy pups</span>
+        <h2>Our favourite little clients.</h2>
+      </div>
+      <div class="gal">
+        <figure class="reveal"><img src="assets/hero.jpg" alt="Freshly groomed dog" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/g1.jpg" alt="Groomed corgi" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/g2.jpg" alt="Groomed German Shepherd" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/g3.jpg" alt="Happy groomed Yorkie" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="book" class="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Book a spa day</span>
+        <h2>Treat your pup.</h2>
+        <p>Send us a few details and we'll be in touch to lock in your appointment.</p>
+      </div>
+      <form class="book-card reveal" id="bkform" novalidate>
+        <div class="formnote" id="formnote">🐾 Yay! Your request is in — we'll be in touch to confirm your pup's spa day.</div>
+        <div class="row2">
+          <div class="fld"><label for="n">Your name</label><input id="n" name="name" type="text" required placeholder="Your name"></div>
+          <div class="fld"><label for="p">Phone</label><input id="p" name="phone" type="tel" required placeholder="Your number"></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="dog">Dog's name &amp; breed</label><input id="dog" name="dog" type="text" placeholder="e.g. Minnie, corgi"></div>
+          <div class="fld"><label for="sz">Size</label>
+            <select id="sz" name="size"><option>Small (up to 15 lb)</option><option>Medium (15–40 lb)</option><option>Large (40–70 lb)</option><option>X-Large (70 lb+)</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="pkg">Package</label>
+            <select id="pkg" name="package"><option>Bath &amp; Tidy</option><option>Full Groom</option><option>Deluxe Spa</option><option>Not sure — help me choose</option></select>
+          </div>
+          <div class="fld"><label for="town">Town / ZIP</label><input id="town" name="town" type="text" placeholder="e.g. Longview"></div>
+        </div>
+        <button type="submit" class="btn btn-peach">Request my spa day 🐾</button>
+      </form>
+      <div class="c-meta reveal">
+        <a href="tel:+13607492659"><b>Call / text</b>(360) 749-2659</a>
+        <span><b>Serving</b>Kelso · Longview · Kalama · Wahkiakum Co.</span>
+        <a href="https://www.facebook.com/TheLittleDogSalon/" target="_blank" rel="noopener"><b>Social</b>Facebook</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg class="m" viewBox="0 0 44 44" fill="none" style="width:36px;height:36px"><rect width="44" height="44" rx="13" fill="#6b86b8"/><path d="M22 33c-4 0-7.3-2.6-7.3-5.7 0-2.4 2.1-3.6 3.6-5C19.5 21 20.6 19.2 22 19.2s2.5 1.8 3.7 3.1c1.5 1.4 3.6 2.6 3.6 5C29.3 30.4 26 33 22 33z" fill="#f6f2ea"/><circle cx="10" cy="22" r="2.3" fill="#f2c14e"/><circle cx="34" cy="22" r="2.3" fill="#f2c14e"/></svg><b>The Little Dog Salon<small style="color:var(--sun)">Mobile Dog Grooming</small></b></span>
+    <div class="fl">
+      <a href="#how">How It Works</a>
+      <a href="#menu">Menu</a>
+      <a href="#book">Book</a>
+      <a href="https://www.facebook.com/TheLittleDogSalon/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="fb">© 2026 The Little Dog Salon · Mobile dog grooming · Longview, WA · (360) 749-2659</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>12)};onScroll();
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  var sheet=document.getElementById('msheet');
+  document.getElementById('burger').addEventListener('click',function(){sheet.classList.add('on')});
+  document.getElementById('mclose').addEventListener('click',function(){sheet.classList.remove('on')});
+  document.querySelectorAll('.mlink').forEach(function(a){a.addEventListener('click',function(){sheet.classList.remove('on')})});
+
+  // package / size selector with transparent pricing
+  var prices={
+    s:{'Bath & Tidy':45,'Full Groom':65,'Deluxe Spa':85},
+    m:{'Bath & Tidy':55,'Full Groom':80,'Deluxe Spa':100},
+    l:{'Bath & Tidy':70,'Full Groom':100,'Deluxe Spa':125},
+    xl:{'Bath & Tidy':85,'Full Groom':120,'Deluxe Spa':150}
+  };
+  var tiers=[
+    {name:'Bath & Tidy',pop:false,inc:['Warm bath & blow-dry','Brush-out','Nail trim','Ear cleaning']},
+    {name:'Full Groom',pop:true,inc:['Everything in Bath & Tidy','Full breed-style haircut','Face, feet & sanitary trim','Cologne & bandana']},
+    {name:'Deluxe Spa',pop:false,inc:['Everything in Full Groom','Gentle de-shed treatment','Teeth brushing','Paw balm & extra pampering']}
+  ];
+  var size='s', grid=document.getElementById('pkgGrid');
+  function render(){
+    grid.innerHTML='';
+    tiers.forEach(function(t){
+      var card=document.createElement('div'); card.className='pcard'+(t.pop?' pop':'');
+      var lis=t.inc.map(function(i){return '<li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> '+i+'</li>';}).join('');
+      card.innerHTML=(t.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+t.name+'</h3><div class="price">$'+prices[size][t.name]+'</div><ul>'+lis+'</ul><a href="#book" class="btn">Choose '+t.name+'</a>';
+      card.querySelector('.btn').addEventListener('click',function(){
+        var szSel=document.getElementById('sz'), pkgSel=document.getElementById('pkg');
+        var szMap={s:0,m:1,l:2,xl:3}; szSel.selectedIndex=szMap[size];
+        for(var i=0;i<pkgSel.options.length;i++){if(pkgSel.options[i].text===t.name){pkgSel.selectedIndex=i;break;}}
+      });
+      grid.appendChild(card);
+    });
+  }
+  document.querySelectorAll('.size-btn').forEach(function(b){
+    b.addEventListener('click',function(){size=b.dataset.k;document.querySelectorAll('.size-btn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render();});
+  });
+  render();
+
+  var form=document.getElementById('bkform');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return;}
+    document.getElementById('formnote').classList.add('on');
+    form.querySelector('button[type="submit"]').textContent='Sent — spa day incoming! 🐾';
+    document.getElementById('formnote').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.1,rootMargin:'0px 0px -40px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
