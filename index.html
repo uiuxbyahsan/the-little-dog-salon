@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
 <title>The Little Dog Salon — Mobile Dog Grooming, Longview WA</title>
 <meta name="description" content="The Little Dog Salon — mobile dog grooming right at your door across Kelso, Longview, Kalama &amp; Wahkiakum County. See our transparent grooming menu and book your pup's spa day." />
 <meta name="theme-color" content="#2b3a52" />
@@ -18,6 +19,9 @@
     --rad:16px; --rad-lg:26px; --max:1150px; --shadow:0 24px 50px -26px rgba(43,58,82,.34);
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  .concept-bar{position:fixed;left:0;right:0;bottom:0;z-index:2000;background:#14141a;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:600;font-size:12px;line-height:1.35;text-align:center;padding:9px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+  .concept-bar b{color:#ffd166;font-weight:700}
+  body{padding-bottom:48px}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{background:var(--cream);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.65;font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -149,10 +153,14 @@
   .msheet nav{display:flex;flex-direction:column;gap:.2rem;margin-top:2rem}
   .msheet nav a{font-family:"Quicksand";font-weight:700;font-size:1.7rem;padding:.6rem 0;border-bottom:1px solid var(--line2)}
   .mclose{background:#fff;border:1px solid var(--line);border-radius:12px;width:46px;height:46px;color:var(--ink);cursor:pointer}
+
+  /* uniform nav CTA sizing */
+  header.nav .btn{padding:.62em 1.25em;font-size:.82rem;line-height:1.1;white-space:nowrap}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.remove('no-js');</script>
+<div class="concept-bar">Design concept by <b>Ahsan Saleem</b> &middot; Not the official The Little Dog Salon website.</div>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
@@ -232,7 +240,7 @@
         <button class="size-btn" data-k="xl">X-Large<small>70 lb +</small></button>
       </div>
       <div class="pkg-grid reveal" id="pkgGrid"></div>
-      <p class="menu-note">Prices are a guide and may vary with coat condition &amp; behavior — we'll always confirm before we start. Add-ons available: teeth brushing, de-shed, de-matting &amp; more.</p>
+      <p class="menu-note">Sample pricing. Prices are a guide and may vary with coat condition &amp; behavior — we'll always confirm before we start. Add-ons available: teeth brushing, de-shed, de-matting &amp; more.</p>
     </div>
   </section>
 
@@ -261,7 +269,7 @@
         <p>Send us a few details and we'll be in touch to lock in your appointment.</p>
       </div>
       <form class="book-card reveal" id="bkform" novalidate>
-        <div class="formnote" id="formnote">🐾 Yay! Your request is in — we'll be in touch to confirm your pup's spa day.</div>
+        <div class="formnote" id="formnote">Demo only. No request was sent. Please contact the business directly.</div>
         <div class="row2">
           <div class="fld"><label for="n">Your name</label><input id="n" name="name" type="text" required placeholder="Your name"></div>
           <div class="fld"><label for="p">Phone</label><input id="p" name="phone" type="tel" required placeholder="Your number"></div>
@@ -350,7 +358,7 @@
     e.preventDefault();
     if(!form.checkValidity()){form.reportValidity();return;}
     document.getElementById('formnote').classList.add('on');
-    form.querySelector('button[type="submit"]').textContent='Sent — spa day incoming! 🐾';
+    form.querySelector('button[type="submit"]').textContent='Demo — not sent';
     document.getElementById('formnote').scrollIntoView({behavior:'smooth',block:'center'});
   });
 
