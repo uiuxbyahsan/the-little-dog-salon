@@ -76,7 +76,8 @@
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
   @media(max-width:760px){.steps{grid-template-columns:1fr}}
   .step{text-align:center;padding:1rem}
-  .step .e{font-size:2.6rem;margin-bottom:.6rem}
+  .step .e{width:62px;height:62px;margin:0 auto .9rem;border-radius:18px;background:var(--cream2);display:flex;align-items:center;justify-content:center;color:var(--peri-d)}
+  .step .e svg{width:30px;height:30px}
   .step h3{font-size:1.4rem;margin-bottom:.3rem}
   .step p{color:var(--muted-c);font-size:.95rem}
 
@@ -155,16 +156,8 @@
   header.nav .btn{padding:.62em 1.25em;font-size:.82rem;line-height:1.1;white-space:nowrap}
 
   /* ===== playful animation layer ===== */
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-  @keyframes wag{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-  @keyframes bobpaw{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}50%{transform:rotate(4deg)}}50%{transform:translateY(-14px) rotate(8deg)}}
   .hero-media .ph{animation:floaty 6s ease-in-out infinite}
-  .hero-media .tag{transform-origin:center;animation:wag 4s ease-in-out infinite}
-  .hero .paw{position:absolute;z-index:0;opacity:.45;animation:bobpaw 7s ease-in-out infinite;pointer-events:none;user-select:none;line-height:1}
-  .hero .p1{top:13%;right:9%;font-size:2.2rem;animation-delay:.3s}
-  .hero .p2{top:60%;right:28%;font-size:1.5rem;animation-delay:1.6s}
-  .hero .p3{bottom:12%;left:5%;font-size:1.8rem;animation-delay:1s}
-  .hero .p4{top:34%;left:16%;font-size:1.3rem;opacity:.3;animation-delay:2.2s}
   /* staggered reveals within groups */
   .steps .step:nth-child(2),.gal figure:nth-child(2){transition-delay:.12s}
   .steps .step:nth-child(3),.gal figure:nth-child(3){transition-delay:.24s}
@@ -179,7 +172,7 @@
   .svc .ic,.step .e{will-change:transform}
   .size-btn{transition:transform .2s,background .2s,border-color .2s,color .2s}
   .size-btn:hover{transform:translateY(-2px)}
-  @media (prefers-reduced-motion:reduce){.hero-media .ph,.hero-media .tag,.hero .paw{animation:none}.step:hover,.gal figure:hover{transform:none}}
+  @media (prefers-reduced-motion:reduce){.hero-media .ph{animation:none}.step:hover,.gal figure:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -215,21 +208,20 @@
 
 <main id="top">
   <section class="hero">
-    <span class="paw p1" aria-hidden="true">🐾</span><span class="paw p2" aria-hidden="true">🐾</span><span class="paw p3" aria-hidden="true">🐾</span><span class="paw p4" aria-hidden="true">🐾</span>
     <div class="wrap hero-grid">
       <div>
-        <span class="pill reveal">🐾 Mobile grooming · We come to you</span>
+        <span class="pill reveal">Mobile grooming · We come to you</span>
         <h1 class="reveal">A spa day, right at <em>your door</em>.</h1>
         <p class="lead reveal">Gentle, stress-free mobile dog grooming for the Longview area — one-on-one care in our cozy mobile salon, with clear, honest pricing.</p>
         <div class="hero-cta reveal">
           <a href="#menu" class="btn btn-peach">See the menu →</a>
           <a href="#book" class="btn btn-cream">Book a spa day</a>
         </div>
-        <div class="hero-area reveal">📍 Kelso · Longview · Kalama · Wahkiakum County</div>
+        <div class="hero-area reveal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex:none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Kelso · Longview · Kalama · Wahkiakum County</div>
       </div>
       <div class="hero-media reveal">
         <div class="ph"><img src="assets/hero.jpg" alt="A happy, freshly groomed dog at The Little Dog Salon"></div>
-        <span class="tag">Fresh &amp; fabulous! ✨</span>
+        <span class="tag">Freshly groomed</span>
       </div>
     </div>
   </section>
@@ -242,9 +234,9 @@
         <h2>Grooming without the stress.</h2>
       </div>
       <div class="steps">
-        <div class="step reveal"><div class="e">📅</div><h3>Book a slot</h3><p>Tell us about your pup and pick a day that works for you.</p></div>
-        <div class="step reveal"><div class="e">🚐</div><h3>We come to you</h3><p>Our mobile salon pulls up right outside your home.</p></div>
-        <div class="step reveal"><div class="e">🐶</div><h3>One happy pup</h3><p>Pampered one-on-one and handed back fresh &amp; fabulous.</p></div>
+        <div class="step reveal"><div class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Book a slot</h3><p>Tell us about your pup and pick a day that works for you.</p></div>
+        <div class="step reveal"><div class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></div><h3>We come to you</h3><p>Our mobile salon pulls up right outside your home.</p></div>
+        <div class="step reveal"><div class="e"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 13.5c-2.3 0-4 1.7-4 3.6C8 18.8 9.3 20 12 20s4-1.2 4-2.9c0-1.9-1.7-3.6-4-3.6z"/><circle cx="6" cy="11.5" r="1.9"/><circle cx="18" cy="11.5" r="1.9"/><circle cx="9" cy="7.5" r="1.9"/><circle cx="15" cy="7.5" r="1.9"/></svg></div><h3>One happy pup</h3><p>Pampered one-on-one and handed back fresh &amp; fabulous.</p></div>
       </div>
     </div>
   </section>
@@ -310,7 +302,7 @@
           </div>
           <div class="fld"><label for="town">Town / ZIP</label><input id="town" name="town" type="text" placeholder="e.g. Longview"></div>
         </div>
-        <button type="submit" class="btn btn-peach">Request my spa day 🐾</button>
+        <button type="submit" class="btn btn-peach">Request my spa day</button>
       </form>
       <div class="c-meta reveal">
         <a href="tel:+13607492659"><b>Call / text</b>(360) 749-2659</a>
